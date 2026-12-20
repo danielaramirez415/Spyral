@@ -4,7 +4,7 @@ import polars as pl
 from pathlib import Path
 import numpy as np
 from .pad_map import MergerPadData
-from .constants import RIGHT_PAD_ID
+from . import constants as cnt
 
 GET_DATA_COBO_INDEX: int = 0
 GET_DATA_ASAD_INDEX: int = 1
@@ -79,8 +79,8 @@ def hardware_id_from_array(array: np.ndarray) -> HardwareID:
     hw_id.asad_id = int(array[GET_DATA_ASAD_INDEX])
     hw_id.aget_id = int(array[GET_DATA_AGET_INDEX])
     hw_id.aget_channel = int(array[GET_DATA_CHANNEL_INDEX])
-    if RIGHT_PAD_ID is not None: 
-        hw_id.pad_id = RIGHT_PAD_ID[hw_id.cobo_id,hw_id.asad_id,hw_id.aget_id,hw_id.aget_channel]
+    if cnt.RIGHT_PAD_ID is not None: 
+        hw_id.pad_id = cnt.RIGHT_PAD_ID[hw_id.cobo_id,hw_id.asad_id,hw_id.aget_id,hw_id.aget_channel]
     else: 
         hw_id.pad_id = int((array[GET_DATA_PAD_INDEX]))
     return hw_id

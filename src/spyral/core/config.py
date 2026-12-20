@@ -32,7 +32,7 @@ class PadParameters:
     pad_time_path: Path
     pad_scale_path: Path
     merger_padmap_path: Path 
-    disable_pads: Path
+    disable_pads_path: Path
 
 
 @dataclass

@@ -25,7 +25,7 @@ from ..core.point_cloud import (
 )
 from .schema import TRACE_SCHEMA, POINTCLOUD_SCHEMA
 
-from ..core.constants import RIGHT_PAD_ID
+from ..core import constants as cnt
 
 import numpy as np
 import h5py as h5
@@ -84,8 +84,7 @@ class PointcloudPhase(PhaseLike):
         self.pad_map = PadMap(pad_params)
         merger_pad_map = MergerPadData(pad_params)
         if merger_pad_map.is_merger_padmap_loaded():
-            RIGHT_PAD_ID = merger_pad_map.load_merger_padmap()
-        # else: right_pad_id = None
+            cnt.RIGHT_PAD_ID = merger_pad_map.load_merger_padmap()
 
     def create_assets(self, workspace_path: Path) -> bool:
         asset_path = self.get_asset_storage_path(workspace_path)

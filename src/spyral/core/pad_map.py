@@ -167,7 +167,7 @@ class PadMap:
         self.is_valid = True
 
     def disable_pads(self, params: PadParameters):
-        geom_path = params.disable_pads
+        geom_path = params.disable_pads_path
         if geom_path != DEFAULT_MAP: 
             with open(geom_path, "r") as geofile: 
                 next(geofile)
